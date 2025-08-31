@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Belal Ashraf — Professional Portfolio</title>
+  <style>
+    :root{
+      --bg:#07090d;--txt:#e9eef7;--muted:#9aa5b3;
+      --c1:#00ffd1;--c2:#00a2ff;--c3:#b100ff;--c4:#00ff73;
+      --card:#0f141c;--ring: conic-gradient(from 0deg, var(--c1), var(--c2), var(--c3), var(--c4), var(--c1));
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;overflow-x:hidden}
+
+    /* ===== ULTRA BACKGROUND (no images) ===== */
+    .bg{position:fixed;inset:0;z-index:-10;overflow:hidden}
+    /* animated gradient mesh */
+    .mesh{position:absolute;inset:-30vmax;filter:blur(60px) saturate(1.3);animation:mesh 18s ease-in-out infinite;opacity:.9}
+    .mesh{background:
+      radial-gradient(45vmax 45vmax at 15% 25%, rgba(0,255,209,.35) 0%, transparent 60%),
+      radial-gradient(55vmax 55vmax at 85% 35%, rgba(0,162,255,.35) 0%, transparent 60%),
+      radial-gradient(45vmax 45vmax at 20% 80%, rgba(177,0,255,.32) 0%, transparent 60%),
+      radial-gradient(60vmax 60vmax at 80% 85%, rgba(0,255,115,.28) 0%, transparent 60%),
+      radial-gradient(120vmax 80vmax at 50% 50%, rgba(255,255,255,.04) 0%, transparent 70%)}
+    @keyframes mesh{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-6vmax,2vmax) scale(1.05)}}
+
+    /* neon beams sweeping */
+    .beams{position:absolute;inset:-20%;background:
+      conic-gradient(from 0deg at 30% 20%, rgba(0,162,255,.16), transparent 55%),
+      conic-gradient(from 180deg at 70% 60%, rgba(0,255,209,.12), transparent 60%);
+      mix-blend-mode:screen;animation:beams 12s linear infinite}
+    @keyframes beams{to{transform:rotate(1turn)}}
+
+    /* holographic initials as pseudo-portrait */
+    .mono{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+    .mono h1{font-size:min(28vw, 220px);line-height:.8;margin:0;font-weight:900;letter-spacing:-.02em;
+      background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.25), rgba(255,255,255,0) 60%), var(--ring);
+      -webkit-background-clip:text; background-clip:text; color:transparent; opacity:.06; filter:contrast(1.2) saturate(1.2)}
+
+    /* perspective grid */
+    .grid3d{position:absolute;inset:0;display:block;perspective:900px;}
+    .grid3d::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-40%;top:50%;
+      background:
+        repeating-linear-gradient(transparent 0 28px, rgba(255,255,255,.08) 28px 29px),
+        repeating-linear-gradient(90deg, transparent 0 28px, rgba(255,255,255,.08) 28px 29px);
+      transform:rotateX(70deg) translateZ(0);
+      box-shadow:0 -40px 120px rgba(0,0,0,.6) inset;
+      mask:linear-gradient(to top, rgba(0,0,0,.9), rgba(0,0,0,.2) 40%, transparent);
+    }
+
+    /* subtle noise for texture (pure CSS) */
+    .noise{position:absolute;inset:0;opacity:.06;pointer-events:none;background:
+      repeating-conic-gradient(from 0deg, rgba(255,255,255,.06) 0 0.5deg, transparent 0.5deg 1deg)}
+
+    /* ===== NAV + HERO ===== */
+    header{position:sticky;top:0;z-index:20;backdrop-filter:saturate(150%) blur(12px);background:linear-gradient(180deg, rgba(7,9,13,.7), rgba(7,9,13,.3));border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--txt);text-decoration:none}
+    .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 0 22px rgba(0,162,255,.35)}
+    .brand span{font-weight:900;letter-spacing:.4px}
+    .nav a{color:var(--muted);text-decoration:none;margin:0 8px;font-weight:700}
+    .nav a:hover{color:#fff}
+    .cta{padding:10px 14px;border-radius:999px;background:linear-gradient(135deg,var(--c1),var(--c3));color:#001018;text-decoration:none;font-weight:900}
+
+    .wrap{max-width:1240px;margin:auto;padding:24px}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center;padding:56px 0}
+    .title{font-size:clamp(30px,4.2vw,58px);line-height:1.02;margin:0 0 10px;font-weight:900;letter-spacing:.3px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200% 200%;animation:shineText 8s linear infinite}
+    @keyframes shineText{to{background-position:200% 0}}
+    .sub{color:var(--muted)}
+
+    /* cards */
+    .grid{display:grid;grid-template-columns:repeat(12, 1fr);gap:18px}
+    .card{grid-column:span 6;position:relative;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);padding:18px;overflow:hidden;transition:transform .25s ease, box-shadow .25s ease}
+    .card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 18px 60px rgba(0,0,0,.5)}
+    .ring{position:absolute;inset:-2px;border-radius:20px;padding:2px;background:var(--ring);-webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 7s linear infinite}
+    @keyframes spin{to{transform:rotate(1turn)}}
+    .meta{color:var(--muted);font-size:13px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:12px;font-weight:800;letter-spacing:.3px;color:#011;background:linear-gradient(135deg,var(--c1),var(--c2));padding:6px 10px;border-radius:999px}
+
+    h2{font-size:clamp(20px,2.4vw,30px);margin:0 0 14px}
+    section{padding:36px 0}
+
+    footer{padding:28px 0;border-top:1px solid rgba(255,255,255,.08);text-align:center;color:var(--muted)}
+
+    /* reveal on scroll */
+    .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease, transform .7s ease}
+    .reveal.show{opacity:1;transform:none}
+
+    /* responsive */
+    @media (max-width: 1000px){ .hero{grid-template-columns:1fr} .card{grid-column:span 12} }
+  </style>
+</head>
+<body>
+  <!-- ULTRA BACKGROUND LAYERS -->
+  <div class="bg" aria-hidden="true">
+    <div class="mesh"></div>
+    <div class="beams"></div>
+    <div class="grid3d"></div>
+    <div class="mono"><h1>BA</h1></div>
+    <div class="noise"></div>
+  </div>
+
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#top"><div class="logo"></div><span>Belal Ashraf</span></a>
+      <div>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact" class="cta">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1 class="title">Web Designer & Python Backend Developer</h1>
+        <p class="sub">From <strong>Beheira, Egypt</strong>. I build fast, modern web experiences with buttery‑smooth animations and robust APIs (Django / FastAPI).</p>
+      </div>
+      <div class="card reveal" style="grid-column:span 6">
+        <div class="ring"></div>
+        <h3 style="margin:6px 0">Signature Effects</h3>
+        <p class="meta">No images — pure CSS & JS flair</p>
+        <div class="tags"><span class="tag">Neon Mesh</span><span class="tag">3D Grid</span><span class="tag">Hologram BA</span><span class="tag">Glassy Cards</span></div>
+        <a class="cta" href="#projects" style="display:inline-block;margin-top:8px">See Projects</a>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Featured Projects</h2>
+      <div class="grid">
+        <article class="card reveal"><div class="ring"></div><h3>Belal.dev — Portfolio</h3><p class="meta">HTML • CSS • JS</p><p>Dark UI, holographic accents, scroll‑reveal, and mini‑apps.</p><div class="tags"><span class="tag">Design</span><span class="tag">Performance</span></div></article>
+        <article class="card reveal"><div class="ring"></div><h3>ShadowCart API</h3><p class="meta">FastAPI • PostgreSQL</p><p>Headless e‑commerce with JWT, Stripe, caching, and docs.</p><div class="tags"><span class="tag">FastAPI</span><span class="tag">Stripe</span><span class="tag">Redis</span></div></article>
+        <article class="card reveal"><div class="ring"></div><h3>NutriFit Dashboard</h3><p class="meta">Django • HTMX</p><p>Macros calculator, progress charts, role‑based dashboard.</p><div class="tags"><span class="tag">Django</span><span class="tag">Charts</span></div></article>
+        <article class="card reveal"><div class="ring"></div><h3>Cairo Rides</h3><p class="meta">FastAPI • gRPC</p><p>Trip pricing + driver matching microservice with metrics.</p><div class="tags"><span class="tag">gRPC</span><span class="tag">Postgres</span></div></article>
+        <article class="card reveal"><div class="ring"></div><h3>Realtime Chat</h3><p class="meta">Django Channels</p><p>Rooms, typing indicators, reactions, offline queue.</p><div class="tags"><span class="tag">Channels</span><span class="tag">Redis</span></div></article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul>
+        <li>Backend: Python, Django, FastAPI, PostgreSQL</li>
+        <li>Frontend: HTML5, CSS3 (Animations), JavaScript, Tailwind</li>
+        <li>UI/UX: Responsive layouts, Accessibility, Motion design</li>
+        <li>Tools: Git/GitHub, Docker, VS Code</li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Email: <a class="cta" href="mailto:ashrafgaberhafz@gmail.com">ashrafgaberhafz@gmail.com</a></p>
+      <p>WhatsApp: <a class="cta" href="https://wa.me/201278973437" target="_blank" rel="noopener">+20 127 897 3437</a></p>
+    </section>
+  </main>
+
+  <footer>© <span id="y"></span> Belal Ashraf — Built with pure CSS wizardry.</footer>
+
+  <script>
+    // Year
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Scroll reveal
+    const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting) e.target.classList.add('show')}),{threshold:.14});
+    document.querySelectorAll('.reveal, section').forEach(el=>io.observe(el));
+
+    // Cursor neon trail — particles (no images)
+    const trail = [];
+    const root = document.body;
+    window.addEventListener('pointermove', e=>{
+      const s = document.createElement('span');
+      s.className = 'spark';
+      s.style.left = e.clientX+'px';
+      s.style.top  = e.clientY+'px';
+      root.appendChild(s);
+      trail.push(s);
+      setTimeout(()=>{ s.remove(); trail.shift(); }, 700);
+    });
+  </script>
+  <style>
+    /* cursor spark elements */
+    .spark{position:fixed;width:10px;height:10px;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);
+      background:radial-gradient(circle, rgba(255,255,255,.9) 0 20%, transparent 45%),
+                 radial-gradient(circle, var(--c2) 0 60%, transparent 60%);
+      filter:blur(.3px);animation:spark .7s ease-out forwards;mix-blend-mode:screen}
+    @keyframes spark{0%{opacity:.9;transform:translate(-50%,-50%) scale(.8)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}}
+  </style>
+</body>
+</html>
